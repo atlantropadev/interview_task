@@ -1,4 +1,6 @@
+import sqlite3
 from collections.abc import Iterator
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -7,6 +9,8 @@ from playwright.sync_api import APIRequestContext, Page, Playwright
 from interview_task.api_client import BookingClient
 from interview_task.config import API_BASE_URL, PASSWORD, STANDARD_USER
 from interview_task.pages import InventoryPage, LoginPage
+
+SHOP_SEED_SQL = Path(__file__).parent / "sql" / "seed.sql"
 
 
 @pytest.fixture(scope="session")
@@ -52,3 +56,11 @@ def login_page(page: Page) -> LoginPage:
 def inventory_page(login_page: LoginPage) -> InventoryPage:
     login_page.login(STANDARD_USER, PASSWORD)
     return InventoryPage(login_page.page)
+
+
+@pytest.fixture
+def db() -> Iterator[sqlite3.Connection]:
+    connection = sqlite3.connect(":memory:")
+    connection.executescript(SHOP_SEED_SQL.read_text())
+    yield connection
+    connection.close()

@@ -4,6 +4,7 @@ Starter package for test automation interviews: pytest + Playwright tests agains
 
 - UI: [Sauce Demo](https://www.saucedemo.com)
 - API: [Restful-Booker](https://restful-booker.herokuapp.com/apidoc/index.html)
+- SQL: in-memory SQLite shop database seeded from `tests/sql/seed.sql`
 
 ## Setup
 
@@ -21,6 +22,8 @@ playwright install chromium
 pytest              # all tests
 pytest -m ui        # frontend only
 pytest -m api       # API only
+pytest -m sql       # SQL only
 pytest --headed     # watch the browser
+sqlite3 -init tests/sql/seed.sql   # poke the SQL data interactively
 ruff check . && ruff format --check .
 ```
