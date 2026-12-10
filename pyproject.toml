@@ -31,6 +31,7 @@ markers = [
     "ui: frontend tests against saucedemo.com",
     "api: API tests against restful-booker.herokuapp.com",
     "sql: SQL tests against an in-memory SQLite shop database",
+    "oop: OOP task, implement src/interview_task/shop.py",
 ]
 
 [tool.ruff]
