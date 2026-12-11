@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Test automation interview task: Playwright UI and API tests."
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.14"
+requires-python = ">=3.12"
 dependencies = [
     "playwright>=1.63.0",
 ]
@@ -36,7 +36,7 @@ markers = [
 
 [tool.ruff]
 line-length = 100
-target-version = "py314"
+target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "PT"]

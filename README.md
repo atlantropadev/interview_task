@@ -9,10 +9,10 @@ Starter package for test automation interviews: pytest + Playwright tests agains
 
 ## Setup
 
-Requires Python 3.14+.
+Requires Python 3.12+ (tested on 3.12, 3.13 and 3.14).
 
 ```bash
-python3.14 -m venv .venv && source .venv/bin/activate
+python3.12 -m venv .venv && source .venv/bin/activate   # any Python 3.12+ works
 pip install -e ".[dev]"
 playwright install chromium
 ```

@@ -11,6 +11,8 @@ Change anything you like (bases, decorators, helpers, new classes) as long as th
 All money is in integer cents.
 """
 
+from __future__ import annotations
+
 
 class Product:
     """Level 1 (basic): a product in the shop.
